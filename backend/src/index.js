@@ -15,6 +15,11 @@ app.get('/api/test', (req, res) => {
   });
 });
 
+// Health check (does not need the database)
+app.get('/health', (req, res) => {
+  res.status(200).json({ success: true, status: 'ok' });
+});
+
 // Root route
 app.get('/', (req, res) => {
   res.status(200).json({
@@ -23,6 +28,12 @@ app.get('/', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log("app is listen the port ",PORT);
-})
+// On Vercel the exported app is used as a serverless function;
+// locally we listen on PORT.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log("app is listen the port ", PORT);
+  });
+}
+
+export default app;

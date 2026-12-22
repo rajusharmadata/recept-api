@@ -34,3 +34,9 @@ cd Mobile && npm install && npx expo start
 - LinkedIn: [linkedin.com/in/rajukumarlinkd](https://www.linkedin.com/in/rajukumarlinkd)
 - Portfolio: [devraju.netlify.app](https://devraju.netlify.app)
 - GitHub: [@rajusharmadata](https://github.com/rajusharmadata)
+
+## Backend configuration & health
+
+Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL`
+(Neon Postgres), `PORT` and `NODE_ENV`. Health check: `GET /health`.
+Favorites API is mounted under `/api/v1`.

@@ -82,6 +82,7 @@ const getfav = async (req, res) => {
     })
   } catch (error) {
     console.error("fetch data error occurred",error);
+    res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
   }
 }
 
